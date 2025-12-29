@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة حب</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #000000, #1a0000); /* خلفية سوداء مع لمسة حمراء */
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5); /* ضوء أحمر خافت */
+            max-width: 600px;
+            width: 90%;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background: #ff0000;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            background: #cc0000;
+        }
+        .message {
+            display: none;
+            margin-top: 20px;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        .song {
+            display: none;
+            margin-top: 20px;
+        }
+        iframe {
+            border: none;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>أدخل كلمة المرور</h1>
+        <input type="password" id="password" placeholder="كلمة المرور">
+        <button onclick="checkPassword()">تحقق</button>
+        
+        <div class="message" id="message">
+            <p>ديانا عمرى ما حبيت حد زى ما حبيتك ولا كان فى دماغى الحب ومكانش فى حساباتى انى احب بصراحه بس اما شوفتك وعرفتك لقيت نفسى بحبك من غير ما افكر مره اكتر حاجه مهمه فى حياتى هى انتى . مش فارق معايا حد ف الدنيا غيرك و وجودك و كلامك و نظراتك ليا بس هو جه ال فارق معايا غير كدا مفيش حاجه ف الدنيا تهمنى ومستحد اخسر اى حاجه ف الدنيا بس تبقى موجوده و تفضلى معايا i love you meme انتى عمرى و حياتى و دنيتى بحبك لحد اخر لحظه و اخر نفس💗</p>
+        </div>
+        
+        <div class="song" id="song">
+            <iframe id="youtubePlayer" width="560" height="315" src="https://www.youtube.com/embed/4jJUlzqi3gA?enablejsapi=1&autoplay=1" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const password = document.getElementById('password').value;
+            if (password === '612025') {
+                document.getElementById('message').style.display = 'block';
+                document.getElementById('song').style.display = 'block';
+                // محاولة تشغيل الفيديو تلقائيًا (قد يمنع المتصفح)
+                const player = document.getElementById('youtubePlayer');
+                player.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+            } else {
+                alert('كلمة مرور خاطئة!');
+            }
+        }
+    </script>
+</body>
+</html>
